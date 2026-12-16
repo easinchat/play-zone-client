@@ -3,11 +3,31 @@ import { Button } from "@heroui/react";
 import { Person, Bars } from "@gravity-ui/icons";
 
 const Navbar = () => {
+  const routes = (
+    <>
+      <Link href="/" className="btn btn-ghost">
+        Home
+      </Link>
+
+      <Link href="/all-facilities" className="btn btn-ghost">
+        All Facilities
+      </Link>
+
+      <Link href="/my-bookings" className="btn btn-ghost">
+        My Bookings
+      </Link>
+
+      <Link href="/add-facilities" className="btn btn-ghost">
+        Add Facility
+      </Link>
+
+      <Link href="/manage-facilities" className="btn btn-ghost">
+        Manage Facility
+      </Link>
+    </>
+  );
   const links = (
     <>
-      <li>
-        <Link href="/profile">My Profile</Link>
-      </li>
       <li>
         <Link href="/my-bookings">My Bookings</Link>
       </li>
@@ -31,27 +51,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link href="/" className="btn btn-ghost">
-              Home
-            </Link>
-
-            <Link href="/all-facilities" className="btn btn-ghost">
-              All Facilities
-            </Link>
-
-            <Link href="/my-bookings" className="btn btn-ghost">
-              My Bookings
-            </Link>
-
-            <Link href="/add-facilities" className="btn btn-ghost">
-              Add Facility
-            </Link>
-
-            <Link href="/manage-facilities" className="btn btn-ghost">
-              Manage Facility
-            </Link>
-          </div>
+          <div className="hidden md:flex items-center gap-3">{routes}</div>
 
           {/* Profile Dropdown */}
           <div className="hidden md:block dropdown dropdown-end">
