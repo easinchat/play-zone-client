@@ -36,7 +36,7 @@ const Navbar = () => {
               Home
             </Link>
 
-            <Link href="/all-facilitie" className="btn btn-ghost">
+            <Link href="/all-facilities" className="btn btn-ghost">
               All Facilities
             </Link>
 
@@ -44,11 +44,11 @@ const Navbar = () => {
               My Bookings
             </Link>
 
-            <Link href="/add-facilitie" className="btn btn-ghost">
+            <Link href="/add-facilities" className="btn btn-ghost">
               Add Facility
             </Link>
 
-            <Link href="/manage-facilitie" className="btn btn-ghost">
+            <Link href="/manage-facilities" className="btn btn-ghost">
               Manage Facility
             </Link>
           </div>
