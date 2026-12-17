@@ -1,6 +1,14 @@
+"use client";
 import Link from "next/link";
 import { Button } from "@heroui/react";
-import { Person, Bars } from "@gravity-ui/icons";
+import {
+  Person,
+  Bars,
+  ArrowRightFromSquare,
+  ArrowUpRightFromSquare,
+} from "@gravity-ui/icons";
+import { authClient } from "@/lib/auth-client";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
   const routes = (
@@ -37,8 +45,29 @@ const Navbar = () => {
       <li>
         <Link href="/signUp">Register</Link>
       </li>
+      <li>
+        <button
+          onClick={async () => {
+            const { error } = await authClient.signOut();
+
+            if (error) {
+              toast.error(error.message);
+            } else {
+              toast.success("Logged out successfully!");
+            }
+          }}
+          className="text-red-500"
+        >
+          <ArrowUpRightFromSquare />
+          Log Out
+        </button>
+      </li>
     </>
   );
+
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+  console.log(user);
   return (
     <nav className="bg-base-100 shadow-sm">
       <div className="container mx-auto px-4 md:px-8">
@@ -55,10 +84,17 @@ const Navbar = () => {
 
           {/* Profile Dropdown */}
           <div className="hidden md:block dropdown dropdown-end">
-            <Button tabIndex={0} className="btn btn-ghost gap-2">
-              <Person size={22} />
-              <span>Account</span>
-            </Button>
+            {user ? (
+              <Button tabIndex={0} className="btn btn-ghost gap-2">
+                <Person size={22} />
+                <span>{user?.name}</span>
+              </Button>
+            ) : (
+              <Button tabIndex={0} className="btn btn-ghost gap-2">
+                <Person size={22} />
+                <span>Account</span>
+              </Button>
+            )}
 
             <ul
               tabIndex={0}
