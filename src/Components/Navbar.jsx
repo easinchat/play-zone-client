@@ -67,7 +67,7 @@ const Navbar = () => {
 
   const { data: session } = authClient.useSession();
   const user = session?.user;
-  console.log(user);
+  // console.log(user);
   return (
     <nav className="bg-base-100 shadow-sm">
       <div className="container mx-auto px-4 md:px-8">

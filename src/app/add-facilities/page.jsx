@@ -1,27 +1,42 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const AddFacility = () => {
   const [slots, setSlots] = useState([1]);
+  const { data: session } = authClient.useSession();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const formData = new FormData(e.target);
+    const formData = new FormData(e.currentTarget);
 
-    const facilityData = {
-      facilityName: formData.get("facilityName"),
-      sportType: formData.get("sportType"),
-      imageUrl: formData.get("imageUrl"),
-      location: formData.get("location"),
-      pricePerHour: formData.get("pricePerHour"),
-      capacity: formData.get("capacity"),
-      availableTimeSlots: formData.getAll("availableTimeSlots"),
-      description: formData.get("description"),
-    };
+    const facilityData = Object.fromEntries(formData.entries());
+    facilityData.ownerEmai = session?.user?.email;
+
+    facilityData.availableTimeSlots = formData.getAll("availableTimeSlots");
 
     console.log(facilityData);
+
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/facilities`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+
+        body: JSON.stringify(facilityData),
+      },
+    );
+    const result = await res.json();
+
+    if (result.acknowledged) {
+      toast.success("Facility added successfully!");
+    } else {
+      toast.error("Failed to add facility!");
+    }
+    console.log(result);
   };
 
   return (
@@ -33,7 +48,7 @@ const AddFacility = () => {
         <div>
           <label className="label">FACILITY NAME *</label>
           <input
-            name="facilityName"
+            name="name"
             type="text"
             placeholder="e.g. Green Turf Football Ground"
             className="input input-bordered w-full"
@@ -44,7 +59,7 @@ const AddFacility = () => {
         <div>
           <label className="label">SPORT TYPE *</label>
           <select
-            name="sportType"
+            name="facility_type"
             className="select select-bordered w-full"
             required
           >
@@ -60,7 +75,7 @@ const AddFacility = () => {
         <div>
           <label className="label">IMAGE URL *</label>
           <input
-            name="imageUrl"
+            name="image"
             type="url"
             placeholder="https://example.com/image.jpg"
             className="input input-bordered w-full"
@@ -82,7 +97,7 @@ const AddFacility = () => {
         <div>
           <label className="label">PRICE PER HOUR ($) *</label>
           <input
-            name="pricePerHour"
+            name="price_per_hour"
             type="number"
             placeholder="50"
             className="input input-bordered w-full"
@@ -107,7 +122,7 @@ const AddFacility = () => {
           {slots.map((slot, index) => (
             <input
               key={slot}
-              name="availableTimeSlots"
+              name="available_slots"
               type="text"
               placeholder="e.g. 08:00 AM - 09:00 AM"
               className="input input-bordered w-full mb-2"
