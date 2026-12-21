@@ -49,7 +49,7 @@ const AllFacilitesCardPage = ({ facilitie }) => {
 
         <p className="mt-3 line-clamp-2 text-sm text-gray-500">{description}</p>
 
-        <Link href={`/facilities/${_id}`} className="mt-4 block">
+        <Link href={`/all-facilities/${_id}`} className="mt-4 block">
           <Button className="w-full bg-green-600 font-semibold text-white hover:bg-green-700">
             Book Now <ArrowRight />
           </Button>

@@ -1,8 +1,20 @@
+import AllFacilitiesDetailsCard from "@/Components/AllFacilitiesDetailsCard";
 import React from "react";
 
-const allFacilitiesDetailsPage = ({ params }) => {
-  const { id } = params;
-  return <div>page</div>;
+const allFacilitiesDetailsPage = async ({ params }) => {
+  const { id } = await params;
+  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/facilities`);
+  const facilites = await res.json();
+  console.log(facilites);
+
+  const facility = facilites.find((fac) => fac._id === id);
+
+  console.log("params", facility);
+  return (
+    <div>
+      <AllFacilitiesDetailsCard facility={facility}></AllFacilitiesDetailsCard>
+    </div>
+  );
 };
 
-export default page;
+export default allFacilitiesDetailsPage;
