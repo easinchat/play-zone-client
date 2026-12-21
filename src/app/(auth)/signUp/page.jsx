@@ -34,6 +34,13 @@ const signUpPage = () => {
       toast.error(error.message);
     }
   };
+
+  const googleSignIn = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+    });
+  };
+
   return (
     <div className="flex justify-center items-center mt-10">
       <Form
@@ -98,8 +105,8 @@ const signUpPage = () => {
             <Check />
             Register
           </Button>
-          <Button type="reset" variant="secondary">
-            Cancle
+          <Button onClick={googleSignIn} type="reset" variant="secondary">
+            Login with Google{" "}
           </Button>
         </div>
       </Form>

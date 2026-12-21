@@ -34,6 +34,11 @@ const LoginPage = () => {
     }
   };
 
+  const googleSignIn = async () => {
+    await authClient.signIn.social({
+      provider: "google",
+    });
+  };
   return (
     <div className="flex justify-center items-center mt-10">
       <Form
@@ -81,7 +86,7 @@ const LoginPage = () => {
             <Check />
             Login
           </Button>
-          <Button type="reset" variant="secondary">
+          <Button onClick={googleSignIn} type="reset" variant="secondary">
             Login with Google{" "}
           </Button>
         </div>
