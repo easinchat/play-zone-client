@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { Button, Card } from "@heroui/react";
+
+import { Button } from "@heroui/react";
+import { TrashBin } from "@gravity-ui/icons";
+import { UpdateFacility } from "./UpdateFacility";
+import toast from "react-hot-toast";
 
 const ManageFacilityCard = ({ facility }) => {
   const {
@@ -13,46 +16,79 @@ const ManageFacilityCard = ({ facility }) => {
     location,
     price_per_hour,
     capacity,
-    available_slots,
+    booking_count = 0,
   } = facility;
 
+  const handleDelete = async () => {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/facilities/${facility._id}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    const data = await res.json();
+
+    console.log(data);
+    if (data.deletedCount > 0) {
+      toast.success("Data updated successfully");
+      window.location.reload();
+    } else {
+      toast.error("Facility not deleted");
+    }
+  };
+
   return (
-    <Card className="overflow-hidden border border-default-200">
-      <div className="relative h-48 w-full">
-        <Image src={image} alt={name} fill className="object-cover" />
+    <div className="flex flex-col sm:flex-row items-center gap-4 bg-white border border-gray-100 rounded-xl p-4 shadow-sm hover:shadow-md transition">
+      {/* Facility Image */}
+      <div className="relative w-20 h-20 shrink-0 rounded-xl overflow-hidden">
+        <Image
+          src={image}
+          alt={name}
+          fill
+          className="object-cover"
+          sizes="80px"
+        />
       </div>
 
-      <Card.Content className="p-4 space-y-3">
-        <div className="flex justify-between items-start gap-2">
-          <div>
-            <h2 className="text-lg font-bold">{name}</h2>
-            <p className="text-sm text-default-500">{facility_type}</p>
-          </div>
+      {/* Facility Information */}
+      <div className="flex-1 w-full space-y-2">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h2 className="font-bold text-gray-800 text-base">{name}</h2>
 
-          <span className="text-sm font-semibold text-primary">
-            ${price_per_hour}/hr
+          <span className="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-full uppercase">
+            {facility_type}
           </span>
         </div>
 
-        <p className="text-sm text-default-500">Location: {location}</p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-gray-500">
+          <span>📍 {location}</span>
 
-        <div className="flex justify-between text-sm">
-          <span>Capacity: {capacity}</span>
-          <span>Available Slots: {available_slots}</span>
-        </div>
+          <span className="text-green-600 font-medium">
+            $ {price_per_hour}/hr
+          </span>
 
-        <div className="flex gap-2 pt-2">
-          <Button
-            as={Link}
-            href={`/manage-facilities/${_id}`}
-            variant="bordered"
-            className="flex-1"
-          >
-            Update
-          </Button>
+          <span>👥 {capacity} players</span>
+
+          <span className="text-green-700 font-semibold bg-green-50 px-2 py-1 rounded">
+            {booking_count} Bookings
+          </span>
         </div>
-      </Card.Content>
-    </Card>
+      </div>
+
+      {/* Actions */}
+      <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
+        <UpdateFacility facility={facility}></UpdateFacility>
+
+        <Button onClick={handleDelete} color="danger" variant="ghost" size="sm">
+          <TrashBin />
+          Delete
+        </Button>
+      </div>
+    </div>
   );
 };
 
