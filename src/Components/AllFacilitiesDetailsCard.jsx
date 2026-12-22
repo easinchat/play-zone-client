@@ -6,6 +6,7 @@ import Link from "next/link";
 import { MapPin, Users, Clock, DollarSign, ArrowLeft } from "lucide-react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
+import { redirect } from "next/navigation";
 
 const AllFacilitiesDetailsCard = ({ facility }) => {
   const [bookingDate, setBookingDate] = useState("");
@@ -14,16 +15,16 @@ const AllFacilitiesDetailsCard = ({ facility }) => {
 
   const { data: session } = authClient.useSession();
   const user = session?.user;
-  console.log(user?.email);
+  // console.log(user?.email);
 
-  const totalPrice = facility.price_per_hour * duration;
+  const totalPrice = facility?.price_per_hour * duration;
 
   const handleBooking = async (e) => {
     e.preventDefault();
 
     const bookingData = {
-      facilityId: facility._id,
-      facilityName: facility.name,
+      facilityId: facility?._id,
+      facilityName: facility?.name,
       bookingDate,
       email: user?.email,
       timeSlot,
@@ -46,6 +47,7 @@ const AllFacilitiesDetailsCard = ({ facility }) => {
     } else {
       toast.error("Faild booking process");
     }
+    redirect("/all-facilities");
   };
 
   return (
@@ -64,13 +66,19 @@ const AllFacilitiesDetailsCard = ({ facility }) => {
           {/* Facility Information */}
           <div>
             <div className="relative h-72 w-full overflow-hidden rounded-2xl">
-              <Image
-                src={facility?.image}
-                alt={facility?.name}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
+              {facility?.image ? (
+                <Image
+                  src={facility.image}
+                  alt={facility?.name || "Facility image"}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-gray-100">
+                  <p className="text-gray-500">No Image Available</p>
+                </div>
+              )}
 
               <span className="absolute top-4 left-4 bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold">
                 {facility?.facility_type}

@@ -3,7 +3,6 @@ import MyBookingCard from "@/Components/MyBookingCards";
 import { authClient } from "@/lib/auth-client";
 import React, { useEffect, useState } from "react";
 
-// http://localhost:5000/booking?email=easin.chat@gmail.com
 const MyBookingPage = () => {
   const { data: session } = authClient.useSession();
   const user = session?.user;
@@ -31,11 +30,22 @@ const MyBookingPage = () => {
         <h2 className="font-bold text-4xl ">My Bookings</h2>
         <p>View and manage all your facility bookings</p>
       </div>
-      <div>
-        {bookings.map((booking) => (
-          <MyBookingCard key={booking._id} booking={booking}></MyBookingCard>
-        ))}
-      </div>
+      {bookings.length === 0 ? (
+        <div className="mx-auto text-center border border-gray-300 p-10">
+          <h2 className="text-2xl font-bold">No Bookings Found!</h2>
+
+          <p className="mt-2 text-gray-500">
+            You haven't booked any facilities yet. Start exploring and book your
+            favorite facility.
+          </p>
+        </div>
+      ) : (
+        <div className="flex sm:flex-col sm:gap-5">
+          {bookings.map((booking) => (
+            <MyBookingCard key={booking._id} booking={booking}></MyBookingCard>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

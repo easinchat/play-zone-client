@@ -1,6 +1,7 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import { redirect } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
@@ -36,11 +37,12 @@ const AddFacility = () => {
     } else {
       toast.error("Failed to add facility!");
     }
-    console.log(result);
+
+    window.location.reload();
   };
 
   return (
-    <div className="container mx-auto px-4 md:px-8">
+    <div className="container mx-auto px-4 mb-10 sm:10">
       <div className="my-8">
         <h2 className="font-bold text-4xl ">My Bookings</h2>
         <p>View and manage all your facility bookings</p>
