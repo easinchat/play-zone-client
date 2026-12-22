@@ -1,9 +1,28 @@
+"use client";
 import MyBookingCard from "@/Components/MyBookingCards";
-import React from "react";
+import { authClient } from "@/lib/auth-client";
+import React, { useEffect, useState } from "react";
 
-const MyBookingPage = async () => {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/booking`);
-  const bookings = await res.json();
+// http://localhost:5000/booking?email=easin.chat@gmail.com
+const MyBookingPage = () => {
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+  console.log(user?.email);
+
+  const [bookings, setBookings] = useState([]);
+
+  useEffect(() => {
+    if (!user) return;
+    const fetchBookings = async () => {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/booking?email=${user?.email}`,
+      );
+      const data = await res.json();
+      setBookings(data);
+    };
+    fetchBookings();
+  }, [user?.email]);
+
   // console.log(bookings);
 
   return (

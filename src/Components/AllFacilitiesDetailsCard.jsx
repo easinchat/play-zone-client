@@ -5,11 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Users, Clock, DollarSign, ArrowLeft } from "lucide-react";
 import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 
 const AllFacilitiesDetailsCard = ({ facility }) => {
   const [bookingDate, setBookingDate] = useState("");
   const [timeSlot, setTimeSlot] = useState("");
   const [duration, setDuration] = useState(1);
+
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+  console.log(user?.email);
 
   const totalPrice = facility.price_per_hour * duration;
 
@@ -20,6 +25,7 @@ const AllFacilitiesDetailsCard = ({ facility }) => {
       facilityId: facility._id,
       facilityName: facility.name,
       bookingDate,
+      email: user?.email,
       timeSlot,
       duration: Number(duration),
       totalPrice,
