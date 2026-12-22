@@ -41,6 +41,10 @@ const AddFacility = () => {
 
   return (
     <div className="container mx-auto px-4 md:px-8">
+      <div className="my-8">
+        <h2 className="font-bold text-4xl ">My Bookings</h2>
+        <p>View and manage all your facility bookings</p>
+      </div>
       <form
         onSubmit={handleSubmit}
         className="grid grid-cols-1 md:grid-cols-2 gap-6"

@@ -21,11 +21,13 @@ const AllFacilities = () => {
 
   return (
     <div className="container mx-auto px-4 md:px-8">
-      <h2 className="font-bold text-4xl ">All Facilities</h2>
-      <p>
-        Browse <span className="font-bold">{facilities.length}</span> sports
-        venues available for booking
-      </p>
+      <div className="py-5">
+        <h2 className="font-bold text-4xl ">All Facilities</h2>
+        <p>
+          Browse <span className="font-bold">{facilities.length}</span> sports
+          venues available for booking
+        </p>
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {facilities.map((facilite) => (
           <AllFacilitesCardPage

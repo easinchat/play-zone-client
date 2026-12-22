@@ -11,7 +11,7 @@ const allFacilitiesDetailsPage = async ({ params }) => {
 
   console.log("params", facility);
   return (
-    <div>
+    <div className="container mx-auto px-4 md:px-8">
       <AllFacilitiesDetailsCard facility={facility}></AllFacilitiesDetailsCard>
     </div>
   );

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Users, Clock, DollarSign, ArrowLeft } from "lucide-react";
+import toast from "react-hot-toast";
 
 const AllFacilitiesDetailsCard = ({ facility }) => {
   const [bookingDate, setBookingDate] = useState("");
@@ -12,7 +13,7 @@ const AllFacilitiesDetailsCard = ({ facility }) => {
 
   const totalPrice = facility.price_per_hour * duration;
 
-  const handleBooking = (e) => {
+  const handleBooking = async (e) => {
     e.preventDefault();
 
     const bookingData = {
@@ -22,9 +23,23 @@ const AllFacilitiesDetailsCard = ({ facility }) => {
       timeSlot,
       duration: Number(duration),
       totalPrice,
+      image: facility?.image,
+      status: "pending",
     };
 
-    console.log(bookingData);
+    // console.log(bookingData);
+
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/booking`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(bookingData),
+    });
+    const result = await res.json();
+    if (result.acknowledged) {
+      toast.success("Booking confirmed");
+    } else {
+      toast.error("Faild booking process");
+    }
   };
 
   return (
