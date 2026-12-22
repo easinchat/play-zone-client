@@ -1,5 +1,6 @@
 import ManageFacilityCard from "@/Components/ManageFacilityCard";
 import { auth } from "@/lib/auth";
+import { Button } from "@heroui/react";
 
 import { headers } from "next/headers";
 import React from "react";
@@ -22,14 +23,31 @@ const ManageFacilitiesPage = async () => {
         <h2 className="font-bold text-4xl ">Manage Facilities</h2>
         <p>View and manage all your facility bookings</p>
       </div>
-      <div className="grid grid-cols-1 gap-3 ">
-        {facilities.map((facility) => (
-          <ManageFacilityCard
-            key={facility._id}
-            facility={facility}
-          ></ManageFacilityCard>
-        ))}
-      </div>
+      {facilities.length === 0 ? (
+        <div className="mx-auto text-center border border-gray-300 p-10">
+          <div>
+            <h2 className="text-2xl font-bold">No Facilities Found!</h2>
+
+            <p className="mt-2 text-gray-500">
+              You haven't added any facilities yet. Start by adding your first
+              facility.
+            </p>
+          </div>
+
+          <a href="/add-facilities" className="mt-5 inline-block">
+            <Button>Go to Add Facility</Button>
+          </a>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-3 ">
+          {facilities.map((facility) => (
+            <ManageFacilityCard
+              key={facility._id}
+              facility={facility}
+            ></ManageFacilityCard>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

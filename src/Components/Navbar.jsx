@@ -6,8 +6,10 @@ import { Person, Bars, ArrowUpRightFromSquare } from "@gravity-ui/icons";
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
+  const pathname = usePathname();
   const { data: session } = authClient.useSession();
   const user = session?.user;
 
@@ -23,21 +25,38 @@ const Navbar = () => {
 
   const routes = (
     <>
-      <Link href="/" className="btn btn-ghost">
+      <Link
+        href="/"
+        className={`btn btn-ghost ${pathname === "/" ? "text-primary font-bold" : ""}`}
+      >
         Home
       </Link>
-      <Link href="/all-facilities" className="btn btn-ghost">
+      <Link
+        href="/all-facilities"
+        className={`btn btn-ghost ${
+          pathname === "/all-facilities" ? "text-primary font-bold" : ""
+        }`}
+      >
         All Facilities
       </Link>
       {user && (
         <>
-          <Link href="/my-bookings" className="btn btn-ghost">
+          <Link
+            href="/my-bookings"
+            className={`btn btn-ghost ${pathname === "/my-bookings" ? "text-primary font-bold" : ""}`}
+          >
             My Bookings
           </Link>
-          <Link href="/add-facilities" className="btn btn-ghost">
+          <Link
+            href="/add-facilities"
+            className={`btn btn-ghost ${pathname === "/add-facilities" ? "text-primary font-bold" : ""}`}
+          >
             Add Facility
           </Link>
-          <Link href="/manage-facilities" className="btn btn-ghost">
+          <Link
+            href="/manage-facilities"
+            className={`btn btn-ghost ${pathname === "/manage-facilities" ? "text-primary font-bold" : ""}`}
+          >
             Manage Facility
           </Link>
         </>
