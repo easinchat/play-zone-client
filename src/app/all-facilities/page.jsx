@@ -10,7 +10,7 @@ const AllFacilities = () => {
   const limit = 9;
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/facilities?page=${page}`)
+    fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/all-facilities?page=${page}`)
       .then((res) => res.json())
       .then((data) => {
         setFacilities(data.result);

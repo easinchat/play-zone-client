@@ -14,7 +14,7 @@ const AddFacility = () => {
     const formData = new FormData(e.currentTarget);
 
     const facilityData = Object.fromEntries(formData.entries());
-    facilityData.ownerEmai = session?.user?.email;
+    facilityData.owner_email = session?.user?.email;
 
     facilityData.availableTimeSlots = formData.getAll("availableTimeSlots");
 
