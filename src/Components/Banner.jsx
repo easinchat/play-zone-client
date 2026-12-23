@@ -54,7 +54,7 @@ const Banner = () => {
 
         <Button
           size="lg"
-          onPress={() => router.push("/facilities")}
+          onPress={() => router.push("/all-facilities")}
           className="mt-10 inline-flex h-14 items-center gap-3 rounded-xl bg-green-600 px-8 text-base font-bold text-white shadow-lg shadow-green-900/30 transition hover:bg-green-500"
         >
           Explore Facilities
