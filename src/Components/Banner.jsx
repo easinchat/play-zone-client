@@ -13,7 +13,7 @@ const Banner = () => {
       <div className="absolute inset-0 -z-10 ">
         {" "}
         <Image
-          src="/Banner.png"
+          src="/banner.png"
           alt="Football Banner"
           width={1360}
           height={550}
